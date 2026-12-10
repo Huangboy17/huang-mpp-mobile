@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Huang MPP Reader – Đọc tiến độ</string>
+    <string name="title_activity_main">Huang MPP Reader – Đọc tiến độ</string>
+    <string name="package_name">com.huangbuild.mppreader</string>
+    <string name="custom_url_scheme">com.huangbuild.mppreader</string>
+</resources>
