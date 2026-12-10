@@ -36,14 +36,18 @@ jobs:
         run: npx cap sync android
 
       - name: Decode Release Keystore (when secrets are configured)
-        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
         env:
           KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
         run: |
-          mkdir -p android/app/release
-          echo "$KEYSTORE_B64" | base64 -d > android/app/release/huang-mpp-release.jks
+          if [ -n "$KEYSTORE_B64" ]; then
+            mkdir -p android/app/release
+            echo "$KEYSTORE_B64" | base64 -d > android/app/release/huang-mpp-release.jks
+            echo "Release keystore decoded successfully."
+          else
+            echo "No ANDROID_KEYSTORE_BASE64 secret set; building unsigned release AAB + debug APK."
+          fi
 
-      - name: Build Debug APK & Signed Release AAB
+      - name: Build Debug APK & Release AAB
         working-directory: android
         env:
           ANDROID_KEYSTORE_PATH: app/release/huang-mpp-release.jks
@@ -55,9 +59,14 @@ jobs:
           ./gradlew assembleDebug bundleRelease --no-daemon
 
       - name: Verify Signed AAB (when keystore provided)
-        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
         run: |
-          jarsigner -verify -verbose -certs android/app/build/outputs/bundle/release/app-release.aab | tail -n 15
+          if [ -n "$KEYSTORE_B64" ]; then
+            jarsigner -verify -verbose -certs android/app/build/outputs/bundle/release/app-release.aab | tail -n 15
+          else
+            echo "Skipping jarsigner verify (unsigned build — add GitHub Secrets to sign)."
+          fi
 
       - name: Upload Debug APK (for direct phone testing)
         uses: actions/upload-artifact@v4
