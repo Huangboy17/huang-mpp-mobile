@@ -1,4 +1,4 @@
-name: Build Android APK & AAB (Huang MPP Reader)
+name: Build Signed Android AAB & Debug APK (Huang MPP Reader)
 
 on:
   push:
@@ -26,7 +26,7 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Install dependencies & run unit tests
+      - name: Install dependencies, test & build web bundle
         run: |
           npm ci
           npm test
@@ -35,19 +35,37 @@ jobs:
       - name: Sync Capacitor Android
         run: npx cap sync android
 
-      - name: Build Android Debug APK & Release AAB (MPXJ 16.11.0 Offline)
+      - name: Decode Release Keystore (when secrets are configured)
+        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          mkdir -p android/app/release
+          echo "$KEYSTORE_B64" | base64 -d > android/app/release/huang-mpp-release.jks
+
+      - name: Build Debug APK & Signed Release AAB
         working-directory: android
+        env:
+          ANDROID_KEYSTORE_PATH: app/release/huang-mpp-release.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           chmod +x ./gradlew
           ./gradlew assembleDebug bundleRelease --no-daemon
 
-      - name: Upload Debug APK
+      - name: Verify Signed AAB (when keystore provided)
+        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+        run: |
+          jarsigner -verify -verbose -certs android/app/build/outputs/bundle/release/app-release.aab | tail -n 15
+
+      - name: Upload Debug APK (for direct phone testing)
         uses: actions/upload-artifact@v4
         with:
           name: huang-mpp-reader-debug-apk
           path: android/app/build/outputs/apk/debug/*.apk
 
-      - name: Upload Release AAB (Google Play)
+      - name: Upload Release AAB (for Google Play Console)
         uses: actions/upload-artifact@v4
         with:
           name: huang-mpp-reader-release-aab

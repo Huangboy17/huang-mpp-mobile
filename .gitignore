@@ -8,8 +8,10 @@ android/.gradle/
 android/build/
 android/app/build/
 android/local.properties
+android/keystore.properties
 android/app/release/*.jks
 android/app/release/*.keystore
+android/app/release/*.b64.txt
 ios/DerivedData/
 ios/App/Pods/
 ios/App/build/

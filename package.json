@@ -17,7 +17,6 @@
     "cap:open:ios": "npx cap open ios"
   },
   "dependencies": {
-    "@capacitor-community/admob": "^7.0.0",
     "@capacitor/app": "^7.0.0",
     "@capacitor/core": "^7.0.0",
     "@capacitor/preferences": "^7.0.0",
@@ -35,12 +34,14 @@
   },
   "devDependencies": {
     "@capacitor/android": "^7.0.0",
+    "@capacitor/assets": "^4.0.0",
     "@capacitor/cli": "^7.0.0",
     "@capacitor/ios": "^7.0.0",
     "@testing-library/dom": "^10.4.0",
     "@testing-library/react": "^16.3.0",
     "@vitejs/plugin-react": "^4.5.0",
     "jsdom": "^26.1.0",
+    "sharp": "^0.35.6",
     "vite": "^6.3.5",
     "vitest": "^3.1.4"
   }
