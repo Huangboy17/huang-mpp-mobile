@@ -41,8 +41,27 @@ jobs:
         run: |
           if [ -n "$KEYSTORE_B64" ]; then
             mkdir -p android/app/release
-            echo "$KEYSTORE_B64" | base64 -d > android/app/release/huang-mpp-release.jks
-            echo "Release keystore decoded successfully."
+            python3 - <<'PY'
+          import base64, os, re, sys
+          raw = os.environ.get("KEYSTORE_B64", "")
+          # Strip BOM, quotes, and any whitespace/CRLF introduced during copy-paste
+          cleaned = re.sub(r"\s+", "", raw.lstrip("\ufeff").strip().strip('"').strip("'"))
+          # Fix missing base64 padding if truncated at trailing '='
+          if len(cleaned) % 4 != 0:
+              cleaned += "=" * (4 - (len(cleaned) % 4))
+          try:
+              data = base64.b64decode(cleaned, validate=True)
+          except Exception as e:
+              print(f"ERROR: ANDROID_KEYSTORE_BASE64 is not valid Base64 (length={len(cleaned)} chars): {e}", file=sys.stderr)
+              print("Please copy the ENTIRE content inside android/app/release/huang-mpp-release.jks.b64.txt (starts with /u3+7Q... or similar ~3600 chars), NOT the file path.", file=sys.stderr)
+              sys.exit(1)
+          if len(data) < 500:
+              print(f"ERROR: Decoded keystore is too small ({len(data)} bytes). Please copy the full base64 content of huang-mpp-release.jks.b64.txt.", file=sys.stderr)
+              sys.exit(1)
+          with open("android/app/release/huang-mpp-release.jks", "wb") as f:
+              f.write(data)
+          print(f"Release keystore decoded successfully ({len(data)} bytes).")
+          PY
           else
             echo "No ANDROID_KEYSTORE_BASE64 secret set; building unsigned release AAB + debug APK."
           fi
