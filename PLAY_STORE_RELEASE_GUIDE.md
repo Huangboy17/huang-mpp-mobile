@@ -2,7 +2,7 @@
 
 ## 1. Tệp tải lên Google Play Console
 - **Upload file:** `app-release.aab` (Android App Bundle **đã ký số**).
-- **Package ID cố định:** `com.huangbuild.mppreader`
+- **Package ID cố định:** `com.huangmpp`
 - **Tên ứng dụng:** `Huang MPP Reader – Đọc tiến độ`
 - **Phiên bản đầu tiên:** `versionCode = 1`, `versionName = 1.0.0` (mỗi lần cập nhật mới trên Play Console, tăng `versionCode` trong `android/app/build.gradle`).
 

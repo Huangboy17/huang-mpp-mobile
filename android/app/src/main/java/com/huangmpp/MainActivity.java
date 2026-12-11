@@ -1,4 +1,4 @@
-package com.huangbuild.mppreader;
+package com.huangmpp;
 
 import android.content.Intent;
 import android.os.Bundle;

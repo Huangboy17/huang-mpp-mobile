@@ -2,6 +2,6 @@
 <resources>
     <string name="app_name">Huang MPP Reader – Đọc tiến độ</string>
     <string name="title_activity_main">Huang MPP Reader – Đọc tiến độ</string>
-    <string name="package_name">com.huangbuild.mppreader</string>
-    <string name="custom_url_scheme">com.huangbuild.mppreader</string>
+    <string name="package_name">com.huangmpp</string>
+    <string name="custom_url_scheme">com.huangmpp</string>
 </resources>

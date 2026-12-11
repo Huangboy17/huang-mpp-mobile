@@ -13,10 +13,10 @@ def releaseKeyPassword = System.getenv('ANDROID_KEY_PASSWORD') ?: keystoreProps.
 def hasReleaseSigning = releaseStoreFilePath && releaseStorePassword && releaseKeyAlias && releaseKeyPassword && rootProject.file(releaseStoreFilePath).exists()
 
 android {
-    namespace "com.huangbuild.mppreader"
+    namespace "com.huangmpp"
     compileSdk rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.huangbuild.mppreader"
+        applicationId "com.huangmpp"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

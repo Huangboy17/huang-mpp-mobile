@@ -1,4 +1,4 @@
-package com.huangbuild.mppreader;
+package com.huangmpp;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.mpxj.Duration;

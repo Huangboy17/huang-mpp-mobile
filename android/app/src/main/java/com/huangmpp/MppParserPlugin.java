@@ -1,4 +1,4 @@
-package com.huangbuild.mppreader;
+package com.huangmpp;
 
 import android.app.Activity;
 import android.content.ContentResolver;
