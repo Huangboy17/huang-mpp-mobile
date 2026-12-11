@@ -18,6 +18,7 @@ ios/App/build/
 .env
 .env.local
 .vercel
+release-output/
 
 
 .vercel
